@@ -42,7 +42,7 @@ def calculate_stl_volumes(liver_mode: bool = False):
             cost = weight_g * COST_PER_GRAM
             total_volume_cm3 += vol_cm3
 
-            row_str = f"{file_path.name[:40]:<40} | {vol_cm3:>12.2f} | {weight_g:>12.2f} | ${cost:>9.2f}"
+            row_str = f"{file_path.name[:40]:<40} | {vol_cm3:>12.2f} cm³ | {weight_g:>12.2f} g | ${cost:>9.2f}"
 
             if liver_mode:
                 liver = (cost / COST_OF_A_LIVER_ON_THE_RIT_BLACK_MARKET) * 100
@@ -56,11 +56,11 @@ def calculate_stl_volumes(liver_mode: bool = False):
     total_weight_g = total_volume_cm3 * DENSITY_G_CM3
     total_cost = total_weight_g * COST_PER_GRAM
 
-    total_str = f"{'TOTAL:':<40} | {total_volume_cm3:>12.2f} | {total_weight_g:>12.2f} | ${total_cost:>9.2f}"
+    total_str = f"{'TOTAL:':<40} | {total_volume_cm3:>12.2f} cm³ | {total_weight_g:>12.2f} g | ${total_cost:>9.2f}"
 
     if liver_mode:
         total_liver = (total_cost / COST_OF_A_LIVER_ON_THE_RIT_BLACK_MARKET) * 100
-        total_str += f" | {total_liver:>9.4f}%"
+        total_str += f" | {total_liver:>9.4f} %"
 
     print("-" * len(header))
     print(total_str)
