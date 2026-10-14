@@ -2,16 +2,16 @@ import os
 from pathlib import Path
 from stl import mesh
 
-# SLS Nylon 11 (PA11) density (~0.99 g/cm³) and pricing ($0.10/g)
+# SLS Nylon 11 (PA11) density (~0.99 g/cm³) and RIT pricing ($0.10/g)
 DENSITY_G_CM3 = 0.99
 COST_PER_GRAM = 0.10
 
 def calculate_stl_volumes():
-    # Find all .stl / .STL files in current directory
-    stl_files = sorted(Path('.').glob('*.[sS][tT][lL]'))
+    # Find all .stl / .STL files in STL directory
+    stl_files = sorted(Path('./stl').glob('*.[sS][tT][lL]'))
 
     if not stl_files:
-        print("No STL files found in the current directory.")
+        print("No STL files found in stl directory (/path/to/current/directory/stl).")
         return
 
     print(f"Found {len(stl_files)} STL file(s) [Material: PA11 Nylon]:\n")
