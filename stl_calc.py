@@ -3,7 +3,7 @@ from pathlib import Path
 from stl import mesh
 
 # SLS Nylon 11 (PA11) density (~0.99 g/cm³) and RIT pricing ($0.10/g)
-DENSITY_G_CM3 = 0.99
+DENSITY_G_CM3 = 1.01
 COST_PER_GRAM = 0.10
 
 def calculate_stl_volumes():
