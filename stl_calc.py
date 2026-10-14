@@ -24,8 +24,9 @@ def calculate_stl_volumes():
     for file_path in stl_files:
         try:
             # get_mass_properties returns (volume_mm3, center_of_gravity, inertia)
-            mesh = mesh.Mesh.from_file(str(file_path))
-            vol_mm3, _, _ = mesh.get_mass_properties()
+            loaded_mesh = mesh.Mesh.from_file(str(file_path))
+            vol_mm3, _, _ = loaded_mesh.get_mass_properties()
+            vol_mm3 = abs(vol_mm3)
 
             # Convert mm³ to cm³
             vol_cm3 = vol_mm3 / 1000.0
