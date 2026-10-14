@@ -38,7 +38,7 @@ def calculate_stl_volumes():
             liver = (cost / COST_OF_A_LIVER_ON_THE_RIT_BLACK_MARKET) * 100
             total_volume_cm3 += vol_cm3
 
-            print(f"{file_path.name[:40]:<40} | {vol_cm3:>12.2f} | {weight_g:>12.2f} | ${cost:>9.2f} | {liver:>27.4f}%")
+            print(f"{file_path.name[:40]:<40} | {vol_cm3:>12.2f} | {weight_g:>12.2f} | ${cost:>9.2f} | {liver:>12.4f}%")
         except Exception as e:
             print(f"{file_path.name[:40]:<40} | Error: {e}")
 
@@ -48,7 +48,7 @@ def calculate_stl_volumes():
     total_liver = (total_cost / COST_OF_A_LIVER_ON_THE_RIT_BLACK_MARKET) * 100
 
     print("-" * len(header))
-    print(f"{'TOTAL:':<40} | {total_volume_cm3:>12.2f} | {total_weight_g:>12.2f} | ${total_cost:>9.2f} | {total_liver:>27.4}%")
+    print(f"{'TOTAL:':<40} | {total_volume_cm3:>12.2f} | {total_weight_g:>12.2f} | ${total_cost:>9.2f} | {total_liver:>12.4}%")
 
 if __name__ == "__main__":
     calculate_stl_volumes()
