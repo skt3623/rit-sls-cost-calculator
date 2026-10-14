@@ -20,9 +20,9 @@ def calculate_stl_volumes(liver_mode: bool = False):
     print(f"Found {len(stl_files)} STL file(s) [Material: PA11 Nylon]:\n")
 
     # Build header dynamically based on mode
-    header = f"{'Filename':<40} | {'Volume (cm³)':<12}     | {'Weight (g)':<12}   | {'Cost ($)':<10}"
+    header = f"{'Filename':<40} | {'Volume (cm³)':<12} | {'Weight (g)':<12} | {'Cost ($)':<10}"
     if liver_mode:
-        header += f" |   {'Percent of liver to sell (%)'}"
+        header += f" | {'Percent of liver to sell (%)'}"
 
     print(header)
     print("-" * len(header))
