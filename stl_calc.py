@@ -1,0 +1,48 @@
+import os
+from pathlib import Path
+from stl import mesh
+
+# SLS Nylon 11 (PA11) density (~0.99 g/cm³) and pricing ($0.10/g)
+DENSITY_G_CM3 = 0.99
+COST_PER_GRAM = 0.10
+
+def calculate_stl_volumes():
+    # Find all .stl / .STL files in current directory
+    stl_files = sorted(Path('.').glob('*.[sS][tT][lL]'))
+
+    if not stl_files:
+        print("No STL files found in the current directory.")
+        return
+
+    print(f"Found {len(stl_files)} STL file(s) [Material: PA11 Nylon]:\n")
+    header = f"{'Filename':<40} | {'Volume (cm³)':<12} | {'Weight (g)':<12} | {'Cost ($)':<10}"
+    print(header)
+    print("-" * len(header))
+
+    total_volume_cm3 = 0.0
+
+    for file_path in stl_files:
+        try:
+            # get_mass_properties returns (volume_mm3, center_of_gravity, inertia)
+            your_mesh = mesh.Mesh.from_file(str(file_path))
+            vol_mm3, _, _ = your_mesh.get_mass_properties()
+
+            # Convert mm³ to cm³
+            vol_cm3 = vol_mm3 / 1000.0
+            weight_g = vol_cm3 * DENSITY_G_CM3
+            cost = weight_g * COST_PER_GRAM
+
+            total_volume_cm3 += vol_cm3
+
+            print(f"{file_path.name[:40]:<40} | {vol_cm3:>12.2f} | {weight_g:>12.2f} | ${cost:>9.2f}")
+        except Exception as e:
+            print(f"{file_path.name[:40]:<40} | Error: {e}")
+
+    total_weight_g = total_volume_cm3 * DENSITY_G_CM3
+    total_cost = total_weight_g * COST_PER_GRAM
+
+    print("-" * len(header))
+    print(f"{'TOTAL:':<40} | {total_volume_cm3:>12.2f} | {total_weight_g:>12.2f} | ${total_cost:>9.2f}")
+
+if __name__ == "__main__":
+    calculate_stl_volumes()
