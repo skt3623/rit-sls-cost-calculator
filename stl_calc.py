@@ -46,7 +46,7 @@ def calculate_stl_volumes(liver_mode: bool = False):
 
             if liver_mode:
                 liver = (cost / COST_OF_A_LIVER_ON_THE_RIT_BLACK_MARKET) * 100
-                row_str += f" | {liver:>9.4f}%"
+                row_str += f" | {liver:>9.4f} %"
 
             print(row_str)
         except Exception as e:
